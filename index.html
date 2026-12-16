@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#090909">
+
+    <title>ISSHO — A world, shared.</title>
+
+    <meta name="description"
+          content="Un atlas de territorios, viajes y recuerdos compartidos.">
+
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <link rel="stylesheet" href="css/atlas.css">
+</head>
+
+<body>
+
+<section id="issho-intro"><img src="assets/images/issho-couple.jpeg" alt=""><div class="issho-title">ISSHO</div><div class="issho-tagline">A world, shared.</div><div class="issho-japanese">一緒</div></section>
+<div class="atlas-shell">
+
+    <header class="topbar">
+
+        <a class="brand" href="./">
+            <span class="brand-symbol">一緒</span>
+            <span class="brand-name">ISSHO</span>
+        </a>
+
+        <div class="topbar-center">
+            <span class="eyebrow">COLOMBIA · PRIMER TERRITORIO</span>
+            <span class="topbar-title">Antioquia</span>
+        </div>
+
+        <div class="topbar-right">
+            <span class="edition-label">EDICIÓN 001</span>
+        </div>
+
+    </header>
+
+
+    <main class="workspace">
+
+        <aside class="sidebar">
+
+            <div class="sidebar-heading">
+
+                <span class="eyebrow">EXPLORACIÓN TERRITORIAL</span>
+
+                <h1>Un territorio,<br>muchas historias.</h1>
+
+                <p class="intro">
+                    Cada lugar visitado deja una huella.
+                    Este es el comienzo de nuestro atlas.
+                </p>
+
+            </div>
+
+
+            <section class="progress-section">
+
+                <div class="progress-header">
+                    <span>Territorio recorrido</span>
+                    <span id="progress-value">0%</span>
+                </div>
+
+                <div class="progress-track">
+                    <div id="progress-bar"></div>
+                </div>
+
+                <div class="statistics">
+
+                    <div class="stat">
+                        <span class="stat-number" id="visited-count">0</span>
+                        <span class="stat-label">Visitados</span>
+                    </div>
+
+                    <div class="stat">
+                        <span class="stat-number" id="remaining-count">125</span>
+                        <span class="stat-label">Pendientes</span>
+                    </div>
+
+                    <div class="stat">
+                        <span class="stat-number">125</span>
+                        <span class="stat-label">Municipios</span>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <nav class="atlas-navigation" aria-label="Secciones del atlas">
+
+                <button type="button"
+                        class="atlas-nav-button active"
+                        data-atlas-view="territory">
+                    Territorio
+                </button>
+
+                <button type="button"
+                        class="atlas-nav-button"
+                        data-atlas-view="collection">
+                    Colección
+                    <span id="stamp-count">0 / 125</span>
+                </button>
+
+                <button type="button"
+                        class="atlas-nav-button"
+                        data-atlas-view="puzzle">
+                    Rompecabezas
+                </button>
+
+            <button type="button"
+class="atlas-nav-button"
+data-atlas-view="places">
+Lugares
+</button>
+</nav>
+            <section class="destination-section">
+
+                <div class="section-heading">
+                    <span class="eyebrow">EL TERRITORIO</span>
+                    <span class="section-count">125 LUGARES</span>
+                </div>
+
+                <div class="search-box">
+                    <span class="search-icon">⌕</span>
+
+                    <input
+                        type="search"
+                        id="municipality-search"
+                        placeholder="Buscar municipio..."
+                        autocomplete="off">
+                </div>
+
+                <div class="filter-controls">
+
+                    <button class="filter-button active"
+                            data-filter="all">
+                        Todos
+                    </button>
+
+                    <button class="filter-button"
+                            data-filter="visited">
+                        Visitados
+                    </button>
+
+                    <button class="filter-button"
+                            data-filter="pending">
+                        Pendientes
+                    </button>
+
+                </div>
+
+                <div id="municipality-list"
+                     class="municipality-list">
+
+                    <div class="loading-message">
+                        Cargando territorios...
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <section id="stamp-collection"
+                     class="stamp-collection hidden">
+
+                <div class="stamp-collection-heading">
+
+                    <span class="eyebrow">ARCHIVO DE VIAJE</span>
+
+                    <h2>Nuestra colección</h2>
+
+                    <p>
+                        Una estampilla por cada territorio
+                        que hemos recorrido.
+                    </p>
+
+                </div>
+
+                <div class="stamp-progress">
+
+                    <div class="stamp-progress-label">
+                        <span>Estampillas obtenidas</span>
+                        <strong id="stamp-progress-value">0 / 125</strong>
+                    </div>
+
+                    <div class="stamp-progress-track">
+                        <div id="stamp-progress-bar"></div>
+                    </div>
+
+                </div>
+
+                <div class="stamp-filters">
+
+                    <button type="button"
+                            class="stamp-filter active"
+                            data-stamp-filter="all">
+                        Todas
+                    </button>
+
+                    <button type="button"
+                            class="stamp-filter"
+                            data-stamp-filter="earned">
+                        Obtenidas
+                    </button>
+
+                    <button type="button"
+                            class="stamp-filter"
+                            data-stamp-filter="pending">
+                        Pendientes
+                    </button>
+
+                </div>
+
+                <div id="stamp-grid" class="stamp-grid">
+
+                    <p class="stamp-empty">
+                        Preparando colección...
+                    </p>
+
+                </div>
+
+            </section>
+
+            <section id="puzzle-info" class="puzzle-info hidden">
+
+                <div class="puzzle-info-heading">
+                    <span class="eyebrow">NUESTRO RECORRIDO</span>
+                    <h2>El territorio compartido</h2>
+                    <p>
+                        Cada municipio visitado revela una nueva pieza
+                        de nuestro mapa de Antioquia.
+                    </p>
+                </div>
+
+                <div class="puzzle-progress">
+
+                    <div class="puzzle-progress-label">
+                        <span>Municipios recorridos</span>
+                        <strong id="puzzle-count">0 / 125</strong>
+                    </div>
+
+                    <div class="puzzle-progress-track">
+                        <div id="puzzle-progress-bar"></div>
+                    </div>
+
+                    <span id="puzzle-percentage">
+                        0% del territorio recorrido
+                    </span>
+
+                </div>
+
+                <div class="puzzle-legend">
+
+                    <div class="puzzle-legend-item">
+                        <span class="puzzle-legend-swatch pending"></span>
+                        <span>Por descubrir</span>
+                    </div>
+
+                    <div class="puzzle-legend-item">
+                        <span class="puzzle-legend-swatch visited"></span>
+                        <span>Visitado</span>
+                    </div>
+
+                    <div class="puzzle-legend-item">
+                        <span class="puzzle-legend-swatch selected"></span>
+                        <span>Seleccionado</span>
+                    </div>
+
+                </div>
+
+            </section>
+            <section id="places-view" class="places-view hidden">
+
+    <header class="places-header">
+        <span class="eyebrow">MEDELLÍN · EXPLORACIÓN</span>
+        <h2>Lugares</h2>
+        <p>Un archivo de espacios, recorridos y experiencias por descubrir.</p>
+        <div id="places-count" class="places-count">0 lugares visitados</div>
+    </header>
+
+    <div class="places-explorer">
+        <label class="places-search-label" for="places-search">
+            BUSCAR EN EL ATLAS
+        </label>
+
+        <input
+            id="places-search"
+            class="places-search"
+            type="search"
+            placeholder="Nombre, lugar o categoría..."
+            autocomplete="off"
+        >
+
+        <div id="places-category-filter" class="places-category-filter"></div>
+
+        <div id="places-list" class="places-list"></div>
+    </div>
+
+    <div id="places-detail" class="places-detail">
+        <p class="places-detail-empty">
+            Selecciona un lugar para consultar su ficha.
+        </p>
+    </div>
+
+</section>
+<footer class="sidebar-footer">
+                <span>UN ATLAS DE EXPERIENCIAS COMPARTIDAS</span>
+                <span>COLOMBIA · 2026</span>
+            </footer>
+
+        </aside>
+
+
+        <section class="map-section">
+
+            <div class="map-top-overlay">
+
+                <div class="map-location">
+                    <span class="location-dot"></span>
+                    <span>ANTIOQUIA, COLOMBIA</span>
+                </div>
+
+                <div class="map-legend">
+
+                    <span>
+                        <i class="legend-dot pending-dot"></i>
+                        Pendiente
+                    </span>
+
+                    <span>
+                        <i class="legend-dot visited-dot"></i>
+                        Visitado
+                    </span>
+
+                    <span>
+                        <i class="legend-dot selected-dot"></i>
+                        Seleccionado
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div id="map"></div>
+
+            <div id="puzzle-map" class="hidden"></div>
+
+            <div id="puzzle-overlay" class="puzzle-overlay hidden">
+                <span class="eyebrow">ATLAS COMPARTIDO</span>
+                <strong>EL TERRITORIO QUE HEMOS RECORRIDO</strong>
+                <span>125 municipios · Una historia compartida</span>
+            </div>
+
+            <div id="destination-card" class="destination-card hidden">
+
+    <button id="close-card"
+            class="close-card"
+            aria-label="Cerrar ficha">
+        ×
+    </button>
+
+    <span class="eyebrow">ATLAS DE VIAJE · ANTIOQUIA</span>
+
+    <div class="destination-region" id="destination-region">
+        ANTIOQUIA
+    </div>
+
+    <h2 id="destination-name">Municipio</h2>
+
+    <div class="destination-code" id="destination-code">
+        CÓDIGO MUNICIPAL
+    </div>
+
+    <div class="destination-divider"></div>
+
+    <div class="destination-status">
+        <span id="destination-status">PENDIENTE</span>
+    </div>
+
+    <div id="visit-details" class="visit-details hidden">
+
+        <div class="memory-heading">
+            <span class="eyebrow">ARCHIVO COMPARTIDO</span>
+            <h3>La memoria del lugar</h3>
+        </div>
+
+        <label class="memory-label" for="visit-date">
+            Fecha de visita
+        </label>
+
+        <input type="date" id="visit-date" class="memory-input">
+
+        <label class="memory-label" for="visit-note">
+            ¿Qué recordamos?
+        </label>
+
+        <textarea
+            id="visit-note"
+            class="memory-input memory-textarea"
+            maxlength="3000"
+            placeholder="Escriban aquí aquello que quieran conservar de este lugar..."
+        ></textarea>
+
+        <label class="memory-label" for="visit-rating">
+            Valoración del destino
+        </label>
+
+        <select id="visit-rating" class="memory-input">
+            <option value="">Sin valoración</option>
+            <option value="1">1 · No repetiríamos</option>
+            <option value="2">2 · Regular</option>
+            <option value="3">3 · Interesante</option>
+            <option value="4">4 · Nos gustó</option>
+            <option value="5">5 · Inolvidable</option>
+        </select>
+
+        <label class="memory-label" for="visit-return">
+            ¿Volveríamos?
+        </label>
+
+        <select id="visit-return" class="memory-input">
+            <option value="">Sin respuesta</option>
+            <option value="yes">Sí, volveríamos</option>
+            <option value="no">No volveríamos</option>
+        </select>
+
+        <button id="save-memory" class="visit-button" type="button">
+            Guardar recuerdo
+        </button>
+
+        <p id="memory-feedback" class="memory-feedback"
+           aria-live="polite"></p>
+
+        <div class="photo-archive">
+
+            <div class="photo-archive-heading">
+                <span class="eyebrow">ARCHIVO VISUAL</span>
+                <h3>Imágenes del viaje</h3>
+                <p>Fotografías que conservan la memoria de este lugar.</p>
+            </div>
+
+            <label class="photo-upload" for="photo-input">
+                <span class="photo-upload-symbol">+</span>
+                <span>Incorporar fotografías</span>
+                <small>JPG · PNG · WEBP · Máximo 8 MB por imagen</small>
+            </label>
+
+            <input
+                type="file"
+                id="photo-input"
+                accept="image/jpeg,image/png,image/webp"
+                multiple
+                hidden
+            >
+
+            <p id="photo-feedback"
+               class="photo-feedback"
+               aria-live="polite"></p>
+
+            <div id="photo-gallery" class="photo-gallery"></div>
+
+        </div>
+
+    </div>
+
+    <button id="visit-button" class="visit-button" type="button">
+        Registrar visita
+    </button>
+
+</div>
+
+            <div id="places-map" class="hidden"></div>
+
+<div id="places-overlay" class="places-overlay hidden">
+    <span>ATLAS DE LUGARES</span>
+    <strong>MEDELLÍN · ANTIOQUIA</strong>
+</div>
+<div class="map-credit">
+                CARTOGRAFÍA MUNICIPAL · OPENSTREETMAP
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="js/app.js"></script>
+<script src="js/places.js"></script>
+
+</body>
+</html>
