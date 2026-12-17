@@ -2036,3 +2036,18 @@ body.photo-lightbox-open {
 @media (prefers-reduced-motion: reduce) {
     #issho-intro { animation-duration: .1s; animation-delay: 1s; }
 }
+
+/* ISSHO AUDIO INTRO INTEGRATION */
+#issho-intro {
+    animation: none;
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 1s ease, visibility 1s ease;
+    gap: 0;
+}
+
+#issho-intro.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}

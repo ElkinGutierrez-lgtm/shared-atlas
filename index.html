@@ -19,7 +19,16 @@
 
 <body>
 
-<section id="issho-intro"><img src="assets/images/issho-couple.jpeg" alt=""><div class="issho-title">ISSHO</div><div class="issho-tagline">A world, shared.</div><div class="issho-japanese">一緒</div></section>
+<section id="issho-intro">
+    <img src="assets/images/issho-couple.jpeg" alt="">
+    <div class="issho-title">ISSHO</div>
+    <div class="issho-tagline">A world, shared.</div>
+    <div class="issho-japanese">一緒</div>
+
+    <audio id="issho-audio" preload="auto">
+        <source src="assets/audio/issho-la-promesa-14-29.mp3" type="audio/mpeg">
+    </audio>
+</section>
 <div class="atlas-shell">
 
     <header class="topbar">
@@ -500,5 +509,97 @@ Lugares
 <script src="js/app.js"></script>
 <script src="js/places.js"></script>
 
+<script>
+/* ISSHO AUTOMATIC AUDIO INTRO */
+(() => {
+    const intro = document.getElementById("issho-intro");
+    const audio = document.getElementById("issho-audio");
+
+    if (!intro || !audio) return;
+
+    const DURATION = 15;
+    const FADE_DURATION = 3;
+
+    let started = false;
+    let starting = false;
+    let finished = false;
+    let finishTimer = null;
+
+    function removeGestureListeners() {
+        document.removeEventListener("pointerdown", startAudio, true);
+        document.removeEventListener("keydown", startAudio, true);
+    }
+
+    function finishIntro() {
+        if (finished) return;
+
+        finished = true;
+        clearTimeout(finishTimer);
+
+        audio.pause();
+        intro.classList.add("is-hidden");
+
+        removeGestureListeners();
+    }
+
+    function startAudio() {
+        if (started || starting || finished) return;
+
+        starting = true;
+        audio.volume = 1;
+
+        const playback = audio.play();
+
+        if (playback && typeof playback.then === "function") {
+            playback.then(() => {
+                starting = false;
+                started = true;
+
+                removeGestureListeners();
+
+                finishTimer = setTimeout(finishIntro, DURATION * 1000);
+            }).catch(() => {
+                starting = false;
+            });
+        } else {
+            starting = false;
+            started = true;
+
+            removeGestureListeners();
+
+            finishTimer = setTimeout(finishIntro, DURATION * 1000);
+        }
+    }
+
+    audio.addEventListener("timeupdate", () => {
+        if (!started || finished) return;
+
+        const current = audio.currentTime;
+
+        if (current >= DURATION) {
+            finishIntro();
+            return;
+        }
+
+        if (current >= DURATION - FADE_DURATION) {
+            audio.volume = Math.max(
+                0,
+                (DURATION - current) / FADE_DURATION
+            );
+        }
+    });
+
+    audio.addEventListener("ended", finishIntro);
+
+    audio.addEventListener("error", () => {
+        console.error("ISSHO: error al cargar el audio.", audio.error);
+    });
+
+    document.addEventListener("pointerdown", startAudio, true);
+    document.addEventListener("keydown", startAudio, true);
+
+    startAudio();
+})();
+</script>
 </body>
 </html>
